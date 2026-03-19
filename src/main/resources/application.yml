@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: payment-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_db
+    username: payment_user
+    password: payment_pass
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5          # conservador para el i3
+      minimum-idle: 2
+      connection-timeout: 20000
+      idle-timeout: 300000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate            # Flyway maneja el schema, Hibernate solo valida
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_schema: public
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+# Mercado Pago
+mercadopago:
+  access-token: ${MERCADOPAGO_ACCESS_TOKEN:TEST-your-sandbox-token-here}
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# Swagger/OpenAPI
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  api-docs:
+    path: /api-docs
+
+logging:
+  level:
+    com.bikefinder.payment: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: INFO
+
+---
+# Perfil de producción — sobreescribe lo necesario
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+
+  jpa:
+    show-sql: false
+
+mercadopago:
+  access-token: ${MERCADOPAGO_ACCESS_TOKEN}
+
+logging:
+  level:
+    com.bikefinder.payment: INFO

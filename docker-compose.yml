@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+
+  postgres:
+    image: postgres:16-alpine        # alpine = imagen más liviana
+    container_name: payment_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       payment_db
+      POSTGRES_USER:     payment_user
+      POSTGRES_PASSWORD: payment_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payment_user -d payment_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M               # techo para no presionar el i3
+
+volumes:
+  postgres_data:
+    driver: local
