@@ -63,7 +63,10 @@ public class PaymentController {
                     Money.of(request.amount(), request.currency()),
                     request.payerEmail(),
                     request.description(),
-                    idempotencyKey
+                    idempotencyKey,
+                    request.cardToken(),
+                    request.paymentMethodId(),
+                    request.installments()
             );
 
             ProcessPaymentUseCase.PaymentResult result = processPaymentUseCase.execute(command);

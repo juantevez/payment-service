@@ -1,4 +1,4 @@
-package com.bikefinder.payment.domain.port.out;
+package com.bikefinder.payment.domain.port.in;
 
 import com.bikefinder.payment.domain.model.vo.Money;
 
@@ -11,7 +11,10 @@ public interface PaymentGatewayPort {
             Money amount,
             String payerEmail,
             String description,
-            String idempotencyKey
+            String idempotencyKey,
+            String cardToken,
+            String paymentMethodId,
+            Integer installments
     ) {}
 
     record GatewayResponse(

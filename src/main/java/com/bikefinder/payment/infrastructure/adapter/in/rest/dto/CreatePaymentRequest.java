@@ -26,5 +26,16 @@ public record CreatePaymentRequest(
 
         @NotBlank(message = "description is required")
         @Size(max = 255, message = "description must not exceed 255 characters")
-        String description
+        String description,
+
+        @NotBlank(message = "cardToken is required")
+        String cardToken,
+
+        @NotBlank(message = "paymentMethodId is required — use 'visa' or 'master'")
+        String paymentMethodId,
+
+        @NotNull(message = "installments is required")
+        @Min(value = 1, message = "installments must be at least 1")
+        @Max(value = 48, message = "installments must not exceed 48")
+        Integer installments
 ) {}

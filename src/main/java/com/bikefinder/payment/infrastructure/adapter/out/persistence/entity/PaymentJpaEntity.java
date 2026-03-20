@@ -9,7 +9,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "payments", indexes = {
+@Table(name = "payments", schema = "mercpago", indexes = {
         @Index(name = "idx_payments_external_order_id", columnList = "external_order_id"),
         @Index(name = "idx_payments_idempotency_key",   columnList = "idempotency_key", unique = true),
         @Index(name = "idx_payments_status",            columnList = "status")

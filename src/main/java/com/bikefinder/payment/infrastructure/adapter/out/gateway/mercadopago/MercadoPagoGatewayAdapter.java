@@ -1,6 +1,6 @@
 package com.bikefinder.payment.infrastructure.adapter.out.gateway.mercadopago;
 
-import com.bikefinder.payment.domain.port.out.PaymentGatewayPort;
+import com.bikefinder.payment.domain.port.in.PaymentGatewayPort;
 import com.mercadopago.MercadoPagoConfig;
 import com.mercadopago.client.payment.PaymentClient;
 import com.mercadopago.client.payment.PaymentCreateRequest;
@@ -34,14 +34,15 @@ public class MercadoPagoGatewayAdapter implements PaymentGatewayPort {
         try {
             PaymentClient client = new PaymentClient();
 
-            // Metadata para trazabilidad
             Map<String, Object> metadata = new HashMap<>();
             metadata.put("external_order_id", request.externalOrderId());
 
             PaymentCreateRequest mpRequest = PaymentCreateRequest.builder()
                     .transactionAmount(request.amount().amount())
                     .description(request.description())
-                    .paymentMethodId("account_money")   // billetera MP; para tarjetas se agrega token
+                    .token(request.cardToken())
+                    .paymentMethodId(request.paymentMethodId())
+                    .installments(request.installments())
                     .payer(PaymentPayerRequest.builder()
                             .email(request.payerEmail())
                             .build())

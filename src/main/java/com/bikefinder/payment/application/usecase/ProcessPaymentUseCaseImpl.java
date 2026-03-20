@@ -2,8 +2,8 @@ package com.bikefinder.payment.application.usecase;
 
 import com.bikefinder.payment.domain.model.Payment;
 import com.bikefinder.payment.domain.model.vo.GatewayReference;
+import com.bikefinder.payment.domain.port.in.PaymentGatewayPort;
 import com.bikefinder.payment.domain.port.in.ProcessPaymentUseCase;
-import com.bikefinder.payment.domain.port.out.PaymentGatewayPort;
 import com.bikefinder.payment.domain.port.out.PaymentRepositoryPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -53,7 +53,10 @@ public class ProcessPaymentUseCaseImpl implements ProcessPaymentUseCase {
                     command.amount(),
                     command.payerEmail(),
                     command.description(),
-                    command.idempotencyKey()
+                    command.idempotencyKey(),
+                    command.cardToken(),      // ← nuevo
+                    command.paymentMethodId(),
+                    command.installments()    // ← nuevo
             ));
         } catch (Exception ex) {
             log.error("Gateway call failed for paymentId={}", payment.getId(), ex);

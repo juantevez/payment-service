@@ -8,24 +8,28 @@ spring:
     password: payment_pass
     driver-class-name: org.postgresql.Driver
     hikari:
-      maximum-pool-size: 5          # conservador para el i3
+      maximum-pool-size: 5
       minimum-idle: 2
       connection-timeout: 20000
       idle-timeout: 300000
 
   jpa:
     hibernate:
-      ddl-auto: validate            # Flyway maneja el schema, Hibernate solo valida
+      ddl-auto: validate
     show-sql: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
-        default_schema: public
+        default_schema: mercpago
+    # Esto le dice a Spring Boot que espere a que Flyway termine antes de inicializar JPA
+    defer-datasource-initialization: false
 
   flyway:
     enabled: true
     locations: classpath:db/migration
+    schemas: mercpago
+    default-schema: mercpago
     baseline-on-migrate: true
     validate-on-migrate: true
 
@@ -34,11 +38,9 @@ server:
   servlet:
     context-path: /
 
-# Mercado Pago
 mercadopago:
-  access-token: ${MERCADOPAGO_ACCESS_TOKEN:TEST-your-sandbox-token-here}
+  access-token: TEST-7797414243921355-031917-46809c355f9e1da70e6f663cbdf54f95-68831689
 
-# Actuator
 management:
   endpoints:
     web:
@@ -48,7 +50,6 @@ management:
     health:
       show-details: always
 
-# Swagger/OpenAPI
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
@@ -61,9 +62,9 @@ logging:
     com.bikefinder.payment: DEBUG
     org.springframework.web: INFO
     org.hibernate.SQL: INFO
+    org.flywaydb: DEBUG
 
 ---
-# Perfil de producción — sobreescribe lo necesario
 spring:
   config:
     activate:
